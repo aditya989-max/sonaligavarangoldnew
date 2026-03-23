@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Something Big is Coming | Sonali Gavran Gold</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: #cc1426;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      /* Animated background particles */
+      .bg-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .particle:nth-child(1) {
+        width: 300px;
+        height: 300px;
+        top: -80px;
+        right: -60px;
+        animation-delay: 0s;
+      }
+      .particle:nth-child(2) {
+        width: 200px;
+        height: 200px;
+        bottom: 10%;
+        left: -50px;
+        animation-delay: 2s;
+      }
+      .particle:nth-child(3) {
+        width: 150px;
+        height: 150px;
+        top: 40%;
+        right: 10%;
+        animation-delay: 4s;
+      }
+      .particle:nth-child(4) {
+        width: 100px;
+        height: 100px;
+        bottom: 20%;
+        right: 30%;
+        animation-delay: 1s;
+      }
+      .particle:nth-child(5) {
+        width: 250px;
+        height: 250px;
+        top: 20%;
+        left: 15%;
+        animation-delay: 3s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translateY(-30px) scale(1.05);
+          opacity: 1;
+        }
+      }
+
+      /* Main content */
+      .coming-soon-wrapper {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      /* Logo */
+      .logo-area {
+        margin-bottom: 50px;
+        animation: fadeDown 1s ease forwards;
+      }
+
+      .logo-area img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        object-fit: cover;
+        margin-bottom: 12px;
+      }
+
+      .logo-area h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Main heading */
+      .main-text {
+        margin-bottom: 40px;
+      }
+
+      .main-text .pre-heading {
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        opacity: 0.7;
+        margin-bottom: 20px;
+        animation: fadeUp 1s ease 0.3s both;
+      }
+
+      .main-text h1 {
+        font-size: clamp(2.8rem, 8vw, 6rem);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -1px;
+        margin-bottom: 25px;
+        animation: fadeUp 1s ease 0.5s both;
+      }
+
+      .main-text h1 .highlight {
+        color: #f4c542;
+        display: block;
+      }
+
+      .main-text .sub-text {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        font-weight: 400;
+        opacity: 0.8;
+        max-width: 550px;
+        margin: 0 auto;
+        line-height: 1.7;
+        animation: fadeUp 1s ease 0.7s both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Countdown */
+      .countdown {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 50px;
+        animation: fadeUp 1s ease 0.9s both;
+      }
+
+      .countdown-item {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 20px 15px;
+        min-width: 85px;
+        transition: transform 0.3s ease;
+      }
+
+      .countdown-item:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .countdown-item .number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        line-height: 1;
+        color: #f4c542;
+      }
+
+      .countdown-item .label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.7;
+        margin-top: 8px;
+      }
+
+      /* Notify form */
+      .notify-form {
+        display: flex;
+        gap: 0;
+        max-width: 480px;
+        width: 100%;
+        border-radius: 50px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        animation: fadeUp 1s ease 1.1s both;
+      }
+
+      .notify-form input {
+        flex: 1;
+        padding: 16px 25px;
+        border: none;
+        outline: none;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.9rem;
+        color: #222;
+        background: #fff;
+      }
+
+      .notify-form input::placeholder {
+        color: #aaa;
+      }
+
+      .notify-form button {
+        padding: 16px 30px;
+        background: #f4c542;
+        color: #222;
+        border: none;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .notify-form button:hover {
+        background: #e0b02f;
+      }
+
+      /* Socials */
+      .socials {
+        display: flex;
+        gap: 15px;
+        margin-top: 50px;
+        animation: fadeUp 1s ease 1.3s both;
+      }
+
+      .socials a {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .socials a:hover {
+        background: #f4c542;
+        color: #222;
+        border-color: #f4c542;
+        transform: translateY(-3px);
+      }
+
+      /* Back link */
+      .back-link {
+        position: absolute;
+        top: 25px;
+        left: 25px;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+
+      .back-link:hover {
+        color: #f4c542;
+      }
+
+      /* Pulse dot */
+      .pulse-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #f4c542;
+        margin-right: 8px;
+        animation: pulse 2s ease-in-out infinite;
+        vertical-align: middle;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.5);
+          opacity: 0.5;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .coming-soon-wrapper {
+          padding: 80px 20px 40px;
+        }
+
+        .logo-area {
+          margin-bottom: 35px;
+        }
+
+        .logo-area img {
+          width: 70px;
+          height: 70px;
+        }
+
+        .main-text {
+          margin-bottom: 30px;
+        }
+
+        .main-text .pre-heading {
+          font-size: 0.85rem;
+          letter-spacing: 4px;
+        }
+
+        .countdown {
+          gap: 12px;
+          margin-bottom: 35px;
+        }
+
+        .countdown-item {
+          min-width: 70px;
+          padding: 15px 10px;
+          border-radius: 12px;
+        }
+
+        .countdown-item .number {
+          font-size: 1.8rem;
+        }
+
+        .countdown-item .label {
+          font-size: 0.6rem;
+          letter-spacing: 1px;
+        }
+
+        .notify-form {
+          flex-direction: column;
+          border-radius: 14px;
+        }
+
+        .notify-form input {
+          border-radius: 14px 14px 0 0;
+          text-align: center;
+        }
+
+        .notify-form button {
+          border-radius: 0 0 14px 14px;
+          padding: 14px;
+        }
+
+        .back-link {
+          top: 15px;
+          left: 15px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .countdown {
+          gap: 8px;
+        }
+
+        .countdown-item {
+          min-width: 60px;
+          padding: 12px 8px;
+        }
+
+        .countdown-item .number {
+          font-size: 1.5rem;
+        }
+
+        .socials {
+          margin-top: 35px;
+        }
+
+        .socials a {
+          width: 40px;
+          height: 40px;
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background particles -->
+    <div class="bg-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <!-- Back to home -->
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <main class="coming-soon-wrapper">
+      <!-- Logo -->
+      <div class="logo-area">
+        <img src="assets/images/logo.png" alt="Sonali Gavran Gold" />
+        <h3>Sonali Gavran Gold</h3>
+      </div>
+
+      <!-- Main Text -->
+      <div class="main-text">
+        <p class="pre-heading"><span class="pulse-dot"></span> Stay Tuned</p>
+        <h1>Something Big<br /><span class="highlight">Is Coming</span></h1>
+        <p class="sub-text">
+          We're working on something exciting that will transform the poultry
+          experience. Be the first to know when we launch.
+        </p>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown">
+        <div class="countdown-item">
+          <div class="number" id="days">00</div>
+          <div class="label">Days</div>
+        </div>
+        <div class="countdown-item">
+          <div class="number" id="hours">00</div>
+          <div class="label">Hours</div>
+        </div>
+        <div class="countdown-item">
+          <div class="number" id="minutes">00</div>
+          <div class="label">Min</div>
+        </div>
+        <div class="countdown-item">
+          <div class="number" id="seconds">00</div>
+          <div class="label">Sec</div>
+        </div>
+      </div>
+
+      <!-- Notify -->
+      <form class="notify-form" onsubmit="return handleNotify(event);">
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit">Notify Me</button>
+      </form>
+
+      <!-- Socials -->
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </main>
+
+    <script>
+      // Countdown - set launch date 30 days from now
+      const launchDate = new Date();
+      launchDate.setDate(launchDate.getDate() + 30);
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = launchDate.getTime() - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = String(days).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("hours").textContent = String(hours).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("minutes").textContent = String(
+          minutes,
+        ).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(
+          seconds,
+        ).padStart(2, "0");
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Notify form
+      function handleNotify(e) {
+        e.preventDefault();
+        const input = e.target.querySelector("input");
+        const btn = e.target.querySelector("button");
+        btn.textContent = "SUBSCRIBED!";
+        btn.style.background = "#fff";
+        btn.style.color = "#CC1426";
+        input.value = "";
+        input.disabled = true;
+        setTimeout(() => {
+          btn.textContent = "NOTIFY ME";
+          btn.style.background = "";
+          btn.style.color = "";
+          input.disabled = false;
+        }, 3000);
+        return false;
+      }
+    </script>
+  </body>
+</html>
